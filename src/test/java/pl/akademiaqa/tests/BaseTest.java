@@ -9,7 +9,7 @@ import java.time.format.DateTimeFormatter;
 
 import static pl.akademia.qa.utils.StringUtils.removeRoundBrackets;
 
-public class BaseTest {
+ class BaseTest {
 
     private static Playwright pw;
     protected static Browser browser;

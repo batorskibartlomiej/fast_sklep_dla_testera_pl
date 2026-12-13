@@ -1,11 +1,53 @@
 package pl.akademiaqa.tests;
 
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
+import pl.akademiaqa.pages.HomePage;
+import pl.akademiaqa.pages.SearchResultPage;
+import pl.akademiaqa.tests.BaseTest;
 
-public class SearchTest extends BaseTest{
+import java.util.stream.Stream;
 
-    @Test
-    void should_return_products_by_search_name_mug(){
+class SearchTest extends BaseTest {
+
+    private HomePage homePage;
+
+    @BeforeEach
+    void beforeEach(){
+        homePage = new HomePage(page);
         page.navigate("https://skleptestera.dev.co.pl/index.php");
     }
-}
+
+
+//     @ParameterizedTest
+//     @ValueSource(strings = {"mug","tshirt","frame"})
+//     void should_return_products_by_product_name(String productName){
+//         SearchResultPage searchResultPage = homePage.getTopMenuAndSearchSection().searchForProducts(productName);
+//         Assertions.assertThat(searchResultPage.getSearchResultSection().getProducts().size()).isGreaterThan(0);
+//     }
+//
+    @DisplayName("Search for products")
+     @ParameterizedTest(name = "Search for {0} should return {1} products")
+     @MethodSource("searchData")
+     void should_return_products_by_product_name(String productName, int productCounter){
+         SearchResultPage searchResultPage = homePage.getTopMenuAndSearchSection().searchForProducts(productName);
+         Assertions.assertThat(searchResultPage.getSearchResultSection().getProducts().size()).isEqualTo(productCounter);
+     }
+
+     private static Stream<Arguments> searchData(){
+        return Stream.of(
+                Arguments.of("t-shirt",1),
+                Arguments.of("mug", 5),
+                Arguments.of("frame", 4)
+        );
+     }
+
+
+
+ }
