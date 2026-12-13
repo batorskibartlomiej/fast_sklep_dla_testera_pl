@@ -21,7 +21,7 @@ public class TopMenuAndSearchSection {
     public SearchResultPage searchForProducts(String productName){
         searchInput.fill(productName);
         page.keyboard().press("Enter");
-        page.locator(".js-product").first().waitFor();//oczekwianie na zaladowanie strony
+        //page.locator(".js-product").first().waitFor();//oczekwianie na zaladowanie strony
         return new SearchResultPage(page);
     }
 }
