@@ -8,6 +8,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import pl.akademia.qa.utils.Properties;
 import pl.akademiaqa.pages.HomePage;
 import pl.akademiaqa.pages.SearchResultPage;
 import pl.akademiaqa.tests.BaseTest;
@@ -21,7 +22,7 @@ class SearchTest extends BaseTest {
     @BeforeEach
     void beforeEach(){
         homePage = new HomePage(page);
-        page.navigate("https://skleptestera.dev.co.pl/index.php");
+        page.navigate(Properties.getProperty("app.url"));
     }
 
 
@@ -44,7 +45,9 @@ class SearchTest extends BaseTest {
         return Stream.of(
                 Arguments.of("t-shirt",1),
                 Arguments.of("mug", 5),
-                Arguments.of("frame", 4)
+                Arguments.of("frame", 4),
+                Arguments.of("notebook", 3),
+                Arguments.of("graphics", 3)
         );
      }
 
